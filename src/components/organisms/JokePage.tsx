@@ -2,27 +2,26 @@ import { useState } from "react";
 import type { Joke } from "../../interfaces/Joke";
 import Button from "../atoms/Button";
 import JokeSection from "../molecules/JokeSection";
+import PageTemplate from "../templates/PageTemplate";
+import type { Page } from "../../interfaces/Page";
 
-function JokePage({
-	joke,
-	handleChangePage,
-}: {
+interface JokePageProps {
 	joke: Joke;
-	handleChangePage: (newPage: string) => void;
-}) {
+	handleChangePage: (newPage: Page) => void;
+}
+
+function JokePage({ joke, handleChangePage }: JokePageProps) {
 	const [showPunchline, setShowPunchline] = useState(false);
 	const handleGetJoke = () => {
 		handleChangePage("joke");
 		setShowPunchline(false);
 	};
 	return (
-		<main>
-			<h1>LOL Generator</h1>
-
+		<PageTemplate>
 			<JokeSection joke={joke} showPunchline={showPunchline} setShowPunchline={setShowPunchline} />
 
 			<Button onClick={() => handleGetJoke()}>Get a new Joke</Button>
-		</main>
+		</PageTemplate>
 	);
 }
 

@@ -1,4 +1,8 @@
-function Gif({ variant = "default" }: { variant?: string }) {
+interface GifProps {
+	variant?: "default" | "error";
+}
+
+function Gif({ variant = "default" }: GifProps) {
 	const randomNumber = Math.round(Math.random() * 6);
 
 	if (variant === "error") {

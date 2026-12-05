@@ -1,12 +1,16 @@
 import Button from "../atoms/Button";
+import PageTemplate from "../templates/PageTemplate";
+import type { Page } from "../../interfaces/Page";
 
-function MainPage({ setPage }: { setPage: React.Dispatch<React.SetStateAction<string>> }) {
+interface MainPageProps {
+	setPage: React.Dispatch<React.SetStateAction<Page>>;
+}
+
+function MainPage({ setPage }: MainPageProps) {
 	return (
-		<main>
-			<h1>LOL Generator</h1>
-
+		<PageTemplate title='LOL Generator'>
 			<Button onClick={() => setPage("joke")}>Get a Joke</Button>
-		</main>
+		</PageTemplate>
 	);
 }
 

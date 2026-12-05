@@ -1,8 +1,15 @@
 import Gif from "../atoms/Gif";
-function ErrorSection() {
+
+interface ErrorSectionProps {
+	error: { message: string };
+}
+
+function ErrorSection({
+	error = { message: "Something went wrong with the connnection, it's no joke :(" },
+}: ErrorSectionProps) {
 	return (
 		<section>
-			<p>Something went wrong with the connnection, it's no joke :(</p>
+			<p>{error.message}</p>
 			<Gif variant='error' />
 		</section>
 	);

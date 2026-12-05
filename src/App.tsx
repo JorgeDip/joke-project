@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
+
 import "./App.css";
+
 import MainPage from "./components/organisms/MainPage";
 import JokePage from "./components/organisms/JokePage";
+import ErrorPage from "./components/organisms/ErrorPage";
+
 import { getJoke } from "./service/jokeApi";
+
 import type { Joke, JokeError } from "./interfaces/Joke";
+import type { Page } from "./interfaces/Page";
 
 function App() {
-	const [page, setPage] = useState("main");
+	const [page, setPage] = useState<Page>("main");
 	const [joke, setJoke] = useState<Joke | null>(null);
 	const [error, setError] = useState<JokeError | null>(null);
 
@@ -24,7 +30,7 @@ function App() {
 		newJoke();
 	}, []);
 
-	const handleChangePage = (newPage: string) => {
+	const handleChangePage = (newPage: Page) => {
 		setPage(newPage);
 		newJoke();
 	};
@@ -34,7 +40,7 @@ function App() {
 	}
 
 	if (error) {
-		return <div>Error: {error.message}</div>;
+		return <ErrorPage error={error} />;
 	}
 
 	return <MainPage setPage={setPage} />;

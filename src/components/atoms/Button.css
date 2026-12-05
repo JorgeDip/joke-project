@@ -1,20 +1,47 @@
 .button {
-    border-radius: 23px;
-    border: 0px;
-    padding: 15px;
-    font-size: 18px;
-    background-color: #77E193;
-    color: #61574B;
-    box-sizing: border-box;
+    padding: 0.7rem 1.3rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 3px solid #2d1b4e;
+    border-radius: 999px;
     cursor: pointer;
+    box-shadow: 3px 3px 0 #2d1b4e;
+    transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
 
 }
 
-.button:hover {
-    background-color: #788B7D;
-    color: whitesmoke;
+.button:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #2d1b4e;
 }
 
-.button:active {
-    outline: 0;
+.button:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #2d1b4e;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Variante 1: cargar chiste */
+.button-primary {
+    background: #ff3d81;
+    color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+    background: #ff1f6d;
+}
+
+/* Variante 2: revelar */
+.button-secondary {
+    background: #00d4ff;
+    color: #2d1b4e;
+}
+
+.button-secondary:hover:not(:disabled) {
+    background: #00bfe8;
 }

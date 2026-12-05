@@ -1,7 +1,14 @@
 import "./Button.css";
-function Button({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
+
+interface ButtonProps {
+	children: React.ReactNode;
+	onClick?: () => void;
+	variant?: "primary" | "secondary";
+}
+
+function Button({ children, onClick, variant = "primary" }: ButtonProps) {
 	return (
-		<button className='button' onClick={onClick}>
+		<button className={`button button-${variant}`} onClick={onClick}>
 			{children}
 		</button>
 	);

@@ -1,27 +1,30 @@
 import Text from "../atoms/Text";
 import Button from "../atoms/Button";
-import type { Joke } from "../../interfaces/Joke";
 import Gif from "../atoms/Gif";
 
-function JokeSection({
-	joke,
-	showPunchline,
-	setShowPunchline,
-}: {
+import type { Joke } from "../../interfaces/Joke";
+
+import "./JokeSection.css";
+
+interface JokeSectionProps {
 	joke: Joke;
 	showPunchline: boolean;
 	setShowPunchline: (show: boolean) => void;
-}) {
+}
+
+function JokeSection({ joke, showPunchline, setShowPunchline }: JokeSectionProps) {
 	return (
-		<section>
+		<section className='joke-section'>
 			<Text>{joke.setup}</Text>
-			<Button onClick={() => setShowPunchline(!showPunchline)}>Reveal Punchline</Button>
+			<Button variant='secondary' onClick={() => setShowPunchline(!showPunchline)}>
+				Reveal Punchline
+			</Button>
 
 			{showPunchline && (
-				<>
-					<Text>{joke.delivery}</Text>
+				<div>
+					<Text variant='delivery'>{joke.delivery}</Text>
 					<Gif />
-				</>
+				</div>
 			)}
 		</section>
 	);
