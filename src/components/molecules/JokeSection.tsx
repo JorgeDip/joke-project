@@ -16,7 +16,7 @@ function JokeSection({ joke, showPunchline, setShowPunchline }: JokeSectionProps
 	return (
 		<section className='joke-section'>
 			<Text>{joke.setup}</Text>
-			<Button variant='secondary' onClick={() => setShowPunchline(!showPunchline)}>
+			<Button variant='secondary' onClick={() => setShowPunchline(true)} disabled={showPunchline}>
 				Reveal Punchline
 			</Button>
 
