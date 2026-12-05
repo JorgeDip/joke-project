@@ -1,0 +1,20 @@
+.button {
+    border-radius: 23px;
+    border: 0px;
+    padding: 15px;
+    font-size: 18px;
+    background-color: #77E193;
+    color: #61574B;
+    box-sizing: border-box;
+    cursor: pointer;
+
+}
+
+.button:hover {
+    background-color: #788B7D;
+    color: whitesmoke;
+}
+
+.button:active {
+    outline: 0;
+}

@@ -1,0 +1,37 @@
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0 auto;
+    max-width: 600px;
+    background-color: white;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+
+    box-shadow:
+        0 2.8px 2.2px rgba(0, 0, 0, 0.034),
+        0 6.7px 5.3px rgba(0, 0, 0, 0.048),
+        0 12.5px 10px rgba(0, 0, 0, 0.06),
+        0 22.3px 17.9px rgba(0, 0, 0, 0.072),
+        0 41.8px 33.4px rgba(0, 0, 0, 0.086),
+        0 100px 80px rgba(0, 0, 0, 0.12)
+}
+
+main h1 {
+    margin: 0;
+    font-size: 50px;
+    color: #833ab4;
+    background-image: -webkit-linear-gradient(0deg, #833ab4 0%, #bda8e3 37%, #fcb045 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+main img {
+    max-height: 200px;
+    border-radius: 10px;
+}
