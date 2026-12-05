@@ -1,11 +1,10 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
 	plugins: [react()],
-	base: "/", // Reemplaza 'lol-generator' con el nombre de tu repositorio
+	base: command === "serve" ? "/" : "/joke-project/",
 	build: {
 		outDir: "docs", // Carpeta de salida configurada como 'docs'
 	},
-});
+}));
