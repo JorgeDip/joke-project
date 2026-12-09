@@ -4,16 +4,22 @@ import Gif from "../atoms/Gif";
 import Category from "../atoms/Category";
 
 import type { Joke } from "../../interfaces/Joke";
+import type { Page } from "../../interfaces/Page";
 
 import "./JokeSection.css";
+import { useState } from "react";
 
 interface JokeSectionProps {
 	joke: Joke;
-	showPunchline: boolean;
-	setShowPunchline: (show: boolean) => void;
+	handleChangePage: (newPage: Page) => void;
 }
 
-function JokeSection({ joke, showPunchline, setShowPunchline }: JokeSectionProps) {
+function JokeSection({ joke, handleChangePage }: JokeSectionProps) {
+	const [showPunchline, setShowPunchline] = useState(false);
+	const handleGetJoke = () => {
+		handleChangePage("joke");
+		setShowPunchline(false);
+	};
 	return (
 		<section className='joke-section'>
 			<Category name={joke.category} />
@@ -28,6 +34,8 @@ function JokeSection({ joke, showPunchline, setShowPunchline }: JokeSectionProps
 					<Gif />
 				</div>
 			)}
+
+			<Button onClick={() => handleGetJoke()}>Get a new Joke</Button>
 		</section>
 	);
 }
