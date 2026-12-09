@@ -1,0 +1,18 @@
+.category {
+    position: absolute;
+    top: -18px;
+    left: 1.5rem;
+    padding: 0.3rem 0.9rem;
+    background: #ffd93d;
+    color: #2d1b4e;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    border: 3px solid #2d1b4e;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #2d1b4e;
+    transform: rotate(-4deg);
+    pointer-events: none;
+}

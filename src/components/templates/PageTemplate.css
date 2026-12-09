@@ -2,7 +2,6 @@ main {
     box-sizing: border-box;
     width: 640px;
     max-width: 90vw;
-    max-height: 90vh;
     display: flex;
     flex-direction: column;
     padding: 2rem;
@@ -11,6 +10,9 @@ main {
     border-radius: 20px;
     box-shadow: 8px 8px 0 #2d1b4e;
     text-align: center;
+    margin-top: 1rem;
+
+    position: relative;
 }
 
 main h1 {

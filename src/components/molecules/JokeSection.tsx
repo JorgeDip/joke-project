@@ -1,6 +1,7 @@
 import Text from "../atoms/Text";
 import Button from "../atoms/Button";
 import Gif from "../atoms/Gif";
+import Category from "../atoms/Category";
 
 import type { Joke } from "../../interfaces/Joke";
 
@@ -15,6 +16,7 @@ interface JokeSectionProps {
 function JokeSection({ joke, showPunchline, setShowPunchline }: JokeSectionProps) {
 	return (
 		<section className='joke-section'>
+			<Category name={joke.category} />
 			<Text>{joke.setup}</Text>
 			<Button variant='secondary' onClick={() => setShowPunchline(true)} disabled={showPunchline}>
 				Reveal Punchline
