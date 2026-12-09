@@ -1,4 +1,4 @@
-import type { Joke } from "../../interfaces/Joke";
+import type { Joke } from "../../interfaces/ComplexJoke";
 import JokeSection from "../molecules/JokeSection";
 import PageTemplate from "../templates/PageTemplate";
 import type { Page } from "../../interfaces/Page";

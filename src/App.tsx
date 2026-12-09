@@ -8,7 +8,7 @@ import ErrorPage from "./components/organisms/ErrorPage";
 
 import { getJoke } from "./service/jokeApi";
 
-import type { Joke, JokeError } from "./interfaces/Joke";
+import type { Joke, JokeError } from "./interfaces/ComplexJoke";
 import type { Page } from "./interfaces/Page";
 
 function App() {

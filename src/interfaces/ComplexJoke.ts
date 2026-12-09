@@ -28,3 +28,12 @@ interface SingleJoke extends JokeBase {
 }
 
 export type Joke = TwoPartJoke | SingleJoke;
+export interface JokeError {
+	error: true;
+	internalError: boolean;
+	code: number;
+	message: string;
+	causedBy: string[];
+	additionalInfo: string;
+	timestamp: number;
+}
